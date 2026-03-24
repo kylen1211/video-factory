@@ -1,0 +1,120 @@
+{
+  "schema_version": "4.0",
+  "paths": {
+    "workspace": "/Users/good/git/project/video-factory/jobs",
+    "output": "/Users/good/git/project/video-factory/output",
+    "tools": "/Users/good/git/project/video-factory/tools"
+  },
+  "production_mode": "factory",
+  "loudness_profile": "youtube",
+  "loudness_profiles": {
+    "youtube": { "target_lufs": -14.0, "peak_limit_dbtp": -1.0 },
+    "broadcast": { "target_lufs": -23.0, "peak_limit_dbtp": -1.0 },
+    "podcast": { "target_lufs": -16.0, "peak_limit_dbtp": -1.0 }
+  },
+  "enhance_enabled": [],
+  "watermark_removal_strategy": "auto",
+  "resources": {
+    "max_concurrent_jobs": 1,
+    "whisperx_model": "base",
+    "whisperx_device": "auto",
+    "whisperx_compute_type": "auto",
+    "max_segment_duration_min": 10,
+    "edge_tts_max_concurrent": 3
+  },
+  "gates": {
+    "gate_1": {
+      "max_duration_min": 40,
+      "min_resolution": 480
+    },
+    "gate_2": {
+      "max_data_points_per_min": 5,
+      "max_script_deviation_pct": 20,
+      "llm_max_retries": 2,
+      "script_coverage_min": 0.82,
+      "data_point_coverage_min": 0.70
+    },
+    "gate_3": {
+      "sync_threshold_pct": 8,
+      "no_adjust_threshold_pct": 3,
+      "max_silence_s": 3,
+      "sentence_atempo_max": 1.15,
+      "sentence_atempo_min": 0.85
+    },
+    "gate_4": {
+      "clipping_threshold_db": -0.5,
+      "auto_fix_clipping": true
+    },
+    "gate_5a": {
+      "lufs_tolerance": 2.0,
+      "peak_limit_dbtp": -1.0,
+      "duration_deviation_pct": 1.0
+    },
+    "gate_6": {
+      "scene_coverage_pct": 95.0,
+      "max_transition_gap_s": 0.1
+    },
+    "gate_alignment": {
+      "p95_max_s": 0.30,
+      "mean_max_s": 0.15,
+      "min_segments_for_gate": 3
+    },
+    "gate_consistency": {
+      "min_score": 0.82,
+      "target_score": 0.90,
+      "scoring_weights": {
+        "script_subtitle_match": 0.4,
+        "subtitle_audio_align": 0.3,
+        "audio_video_sync": 0.3
+      }
+    }
+  },
+  "scene_detect": {
+    "threshold": null,
+    "threshold_auto": true,
+    "threshold_rules": {
+      "short_max_min": 5,
+      "short_threshold": 30.0,
+      "medium_max_min": 20,
+      "medium_threshold": 27.0,
+      "long_threshold": 24.0
+    },
+    "min_scene_len_s": 1.5
+  },
+  "scene_split": {
+    "min_segment_duration_s": 1.5,
+    "preserve_visual_only": true
+  },
+  "scene_assemble": {
+    "fade_duration_s": 0.5,
+    "min_segment_duration_s": null
+  },
+  "scene_map": {
+    "default_mode": "llm",
+    "fallback_mode": "auto",
+    "llm_model": null,
+    "auto_config": {
+      "min_importance": 2.0,
+      "keep_ratio": 0.35
+    }
+  },
+  "cleanup": {
+    "retention_days": 7,
+    "auto_cleanup": true
+  },
+  "tts": {
+    "voice": "zh-CN-YunxiNeural",
+    "max_chunk_chars": 2000
+  },
+  "d3_movie_recreation": {
+    "enabled": false,
+    "segment_types": ["narration", "playback", "montage"],
+    "human_confirm_required": true,
+    "auto_lock_on_confirm": true
+  },
+  "fingerprint": {
+    "algorithm": "sha256",
+    "fast_mode": true,
+    "fast_mode_head_bytes": 1048576
+  }
+}

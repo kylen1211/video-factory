@@ -1,0 +1,24 @@
+[project]
+name = "video-factory"
+version = "1.1.0"
+description = "YouTube 视频自动化加工流水线 — 中文配音 + 数据可视化叠加 + 创意加工"
+readme = "docs/guide.md"
+requires-python = ">=3.12,<3.14"
+authors = [{ name = "Jimi" }]
+
+dependencies = [
+    "yt-dlp",
+    "whisperx @ git+https://github.com/m-bain/whisperX.git",
+    "scenedetect[opencv]>=0.6.0,<0.7",
+    "edge-tts",
+    "moviepy>=1.0.3",
+    "Pillow>=10.0",
+    "matplotlib",
+    "jsonschema",
+    "psutil",
+    "easyocr>=1.7",
+    "opencv-python-headless>=4.8",
+]
+
+[dependency-groups]
+dev = []
